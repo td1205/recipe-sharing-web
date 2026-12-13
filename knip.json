@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "tests/**/*.test.js",
+        "tests/fixtures/recommenderLifecycle.cjs",
+        "scripts/export-recommender-evaluation.js"
+      ],
+      "project": [
+        "**/*.{js,cjs,mjs,ts}",
+        "!frontend/**",
+        "!generated/**"
+      ],
+      "prisma": false
+    },
+    "frontend": {
+      "entry": [
+        "src/main.jsx"
+      ],
+      "project": [
+        "src/**/*.{js,jsx,ts,tsx,css}"
+      ]
+    }
+  }
+}

@@ -31,3 +31,13 @@ __pycache__/
 frontend/.env
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+# Temporary logs
+*.log
+*.err
+
+# Frontend build output
+frontend/dist/
+
+# Playwright test output
+playwright-report/
+test-results/
