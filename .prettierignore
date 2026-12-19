@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+.local/
+.venv/
+uploads/
+frontend/dist/
+playwright-report/
+test-results/

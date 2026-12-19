@@ -160,7 +160,7 @@ test('isolated MySQL HTTP journeys and rollback', { skip: process.env.RUN_DATABA
     assert.equal((await bearer('/auth/me', reissued.data.token)).status, 200);
   } finally {
     if (server) {
-      for (const jar of jars) { try { await jar.request('/logout', {}); } catch {} }
+      for (const jar of jars) { try { await jar.request('/logout', {}); } catch { /* ignore cleanup error */ } }
       server.closeAllConnections();
       await new Promise(resolve => server.close(resolve));
     }

@@ -1,0 +1,20 @@
+{
+  "all": true,
+  "include": [
+    "config/**/*.js",
+    "controllers/**/*.js",
+    "middlewares/**/*.js",
+    "repositories/**/*.js",
+    "services/**/*.js",
+    "utils/**/*.js",
+    "scripts/evaluate-recommender-offline.js",
+    "frontend/src/utils/apiError.js"
+  ],
+  "exclude": [
+    "tests/**",
+    "node_modules/**",
+    "coverage/**"
+  ],
+  "reporter": ["text", "html", "lcov"],
+  "reports-dir": "./coverage"
+}

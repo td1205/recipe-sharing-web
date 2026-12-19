@@ -41,3 +41,5 @@ frontend/dist/
 # Playwright test output
 playwright-report/
 test-results/
+
+coverage/

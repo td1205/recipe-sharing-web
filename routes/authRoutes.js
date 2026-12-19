@@ -1,6 +1,11 @@
 const authController = require('../controllers/authController');
 const authMiddleware = require('../middlewares/authMiddleware');
-const { loginLimiter, loginIpLimiter, otpSendLimiter, registerLimiter } = require('../middlewares/rateLimit');
+const {
+  loginLimiter,
+  loginIpLimiter,
+  otpSendLimiter,
+  registerLimiter,
+} = require('../middlewares/rateLimit');
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
@@ -72,7 +77,10 @@ function uploadAvatar(req, res, next) {
         fs.promises.unlink(req.file.path).catch(() => {});
         return res
           .status(400)
-          .json({ success: false, error: 'Tệp tải lên không phải ảnh hợp lệ!' });
+          .json({
+            success: false,
+            error: 'Tệp tải lên không phải ảnh hợp lệ!',
+          });
       }
       return next();
     }
@@ -84,7 +92,12 @@ function uploadAvatar(req, res, next) {
     return res.status(400).json({ success: false, error: message });
   });
 }
-router.post('/auth/token', loginIpLimiter, loginLimiter, authController.issueToken);
+router.post(
+  '/auth/token',
+  loginIpLimiter,
+  loginLimiter,
+  authController.issueToken,
+);
 router.get('/auth/me', authMiddleware.isAuthenticated, authController.me);
 
 router.get('/login', authController.getLoginPage);
@@ -92,15 +105,24 @@ router.get('/login', authController.getLoginPage);
 router.post('/login', loginIpLimiter, loginLimiter, authController.handleLogin);
 router.get('/register', authController.getRegisterPage);
 router.post('/register', registerLimiter, authController.handleRegister);
-router.get('/logout', (_req, res) => res.status(405).set('Allow', 'POST').json({ success: false, error: 'Vui lòng sử dụng POST để đăng xuất' }));
+router.get('/logout', (_req, res) =>
+  res
+    .status(405)
+    .set('Allow', 'POST')
+    .json({ success: false, error: 'Vui lòng sử dụng POST để đăng xuất' }),
+);
 router.post('/logout', authController.logout); // POST: dùng ở frontend, tránh CSRF qua GET
 router.get(
   '/profile',
   authMiddleware.isAuthenticated,
-  authController.renderProfile,
+  authController.getProfile,
 );
 router.get('/forgot-password', authController.getForgotPasswordPage);
-router.post('/forgot-password', otpSendLimiter, authController.handleForgotPassword);
+router.post(
+  '/forgot-password',
+  otpSendLimiter,
+  authController.handleForgotPassword,
+);
 router.get(
   '/profile/edit',
   authMiddleware.isAuthenticated,

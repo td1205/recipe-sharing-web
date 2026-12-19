@@ -72,6 +72,7 @@ function readSection(doc, args) {
 
 function makePlan(doc, args, find, replacement, sourceFingerprint) {
   if (!doc.revisionId) throw new Error('Không có revisionId; cần quyền chỉnh sửa để lập kế hoạch an toàn.');
+  // eslint-disable-next-line no-control-regex
   if (!find || typeof replacement !== 'string' || /[\r\n\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(find + replacement)) throw new Error('Chỉ thay văn bản trong một đoạn, không thêm/xóa xuống dòng hoặc ký tự điều khiển.');
   const s = sectionOf(doc, args.section, args.tab);
   const edits = [];

@@ -286,7 +286,7 @@ const Recipe = {
 
   async getTodayRecipes(limit = 16) {
     const hour = new Date().getHours();
-    let mealTime = '';
+    let mealTime;
     if (hour >= 5 && hour < 11) mealTime = 'Sáng';
     else if (hour >= 11 && hour < 17) mealTime = 'Trưa';
     else mealTime = 'Tối';
@@ -369,15 +369,15 @@ const Recipe = {
 
     return this._formatRecipes(rankedRecipes).map((recipe) => {
       const {
-        ingredients,
-        recipe_tags: recipeTags,
-        user_tag_votes: userTagVotes,
-        ratings,
+        ingredients: _ingredients,
+        recipe_tags: _recipeTags,
+        user_tag_votes: _userTagVotes,
+        ratings: _ratings,
         favorites,
         comments,
         recipe_views: recipeViews,
-        users,
-        recommendation_score: recommendationScore,
+        users: _users,
+        recommendation_score: _recommendationScore,
         ...publicRecipe
       } = recipe;
 

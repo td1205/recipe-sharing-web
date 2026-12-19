@@ -18,7 +18,6 @@ function memoryStore(initial = {}) {
 }
 
 function load(relative, store, { now = 1_000_000 } = {}) {
-  const filename = path.resolve(__dirname, '..', relative);
   function loadFile(rel) {
     const innerFilename = path.resolve(__dirname, '..', rel);
     const inner = { exports: {} };

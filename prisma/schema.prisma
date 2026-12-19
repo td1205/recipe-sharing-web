@@ -21,13 +21,13 @@ model categories {
 
 model comments {
   reports    content_reports[]
-  id         Int       @id @default(autoincrement())
+  id         Int               @id @default(autoincrement())
   user_id    Int
   recipe_id  Int
-  content    String    @db.Text
-  created_at DateTime? @default(now()) @db.Timestamp(0)
-  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "comments_ibfk_1")
-  recipes    recipes   @relation(fields: [recipe_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "comments_ibfk_2")
+  content    String            @db.Text
+  created_at DateTime?         @default(now()) @db.Timestamp(0)
+  users      users             @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "comments_ibfk_1")
+  recipes    recipes           @relation(fields: [recipe_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "comments_ibfk_2")
 
   @@index([user_id], map: "user_id")
   @@index([recipe_id, created_at], map: "comments_recipe_created_idx")
@@ -46,12 +46,12 @@ model favorites {
 }
 
 model ingredients {
-  id        Int     @id @default(autoincrement())
-  recipe_id Int
-  name      String  @db.VarChar(255)
-  amount    String? @db.VarChar(50)
-  unit      String? @db.VarChar(50)
-  recipes   recipes @relation(fields: [recipe_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "ingredients_ibfk_1")
+  id                  Int                   @id @default(autoincrement())
+  recipe_id           Int
+  name                String                @db.VarChar(255)
+  amount              String?               @db.VarChar(50)
+  unit                String?               @db.VarChar(50)
+  recipes             recipes               @relation(fields: [recipe_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "ingredients_ibfk_1")
   shopping_list_items shopping_list_items[]
 
   @@index([recipe_id], map: "recipe_id")
@@ -73,35 +73,35 @@ model ratings {
 }
 
 model recipes {
-  reports        content_reports[]
-  id             Int            @id @default(autoincrement())
-  user_id        Int
-  category_id    Int
-  title          String         @db.VarChar(255)
-  description    String?        @db.Text
-  prep_time      Int
-  cook_time      Int
-  servings       Int
-  image_url      String?        @db.VarChar(255)
-  calories       Int?
-  difficulty     String?        @db.VarChar(20)
-  created_at     DateTime      @default(now()) @db.Timestamp(0)
-  course_type_id Int?
-  meal_time_id   Int?
-  comments       comments[]
-  favorites      favorites[]
-  ingredients    ingredients[]
+  reports             content_reports[]
+  id                  Int                   @id @default(autoincrement())
+  user_id             Int
+  category_id         Int
+  title               String                @db.VarChar(255)
+  description         String?               @db.Text
+  prep_time           Int
+  cook_time           Int
+  servings            Int
+  image_url           String?               @db.VarChar(255)
+  calories            Int?
+  difficulty          String?               @db.VarChar(20)
+  created_at          DateTime              @default(now()) @db.Timestamp(0)
+  course_type_id      Int?
+  meal_time_id        Int?
+  comments            comments[]
+  favorites           favorites[]
+  ingredients         ingredients[]
   shopping_list_items shopping_list_items[]
-  ratings        ratings[]
-  recipe_media   recipe_media[]
-  recipe_views   recipe_views[]
-  recipe_tags    recipe_tags[]
-  user_tag_votes user_tag_votes[]
-  users          users          @relation(fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "recipes_ibfk_1")
-  categories     categories     @relation(fields: [category_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "recipes_ibfk_2")
-  meal_times     meal_times?    @relation(fields: [meal_time_id], references: [id], onUpdate: NoAction, map: "recipes_ibfk_3")
-  course_types   course_types?  @relation(fields: [course_type_id], references: [id], onUpdate: NoAction, map: "recipes_ibfk_4")
-  steps          steps[]
+  ratings             ratings[]
+  recipe_media        recipe_media[]
+  recipe_views        recipe_views[]
+  recipe_tags         recipe_tags[]
+  user_tag_votes      user_tag_votes[]
+  users               users                 @relation(fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "recipes_ibfk_1")
+  categories          categories            @relation(fields: [category_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "recipes_ibfk_2")
+  meal_times          meal_times?           @relation(fields: [meal_time_id], references: [id], onUpdate: NoAction, map: "recipes_ibfk_3")
+  course_types        course_types?         @relation(fields: [course_type_id], references: [id], onUpdate: NoAction, map: "recipes_ibfk_4")
+  steps               steps[]
 
   @@index([user_id], map: "recipes_ibfk_1")
   @@index([meal_time_id], map: "meal_time_id")
@@ -144,32 +144,52 @@ model steps {
   @@unique([recipe_id, step_number], map: "unique_recipe_step")
 }
 
+//Khai báo mục đích sử dụng OTP
+enum otp_purpose {
+  email_verification
+  password_reset
+}
+
 model users {
   reports      content_reports[] @relation("reporter")
   resolutions  content_reports[] @relation("resolver")
-  id           Int         @id @default(autoincrement())
-  username     String      @unique(map: "username") @db.VarChar(100)
-  password     String      @db.VarChar(255)
-  email        String      @unique(map: "email") @db.VarChar(100)
-  fullname     String?     @db.VarChar(255)
-  role         String?     @default("user") @db.VarChar(50)
-  created_at   DateTime      @default(now()) @db.Timestamp(0)
-  otp          String?     @db.Char(6)
-  OTPExpiredAt DateTime?   @db.DateTime(0)
-  OTPIsUsed    Boolean?    @default(dbgenerated("b'0'")) @db.Bit(1)
-  is_banned    Boolean?    @default(false)
-  avatar_url   String?     @db.VarChar(255)
-  bio          String?     @db.Text
+  id           Int               @id @default(autoincrement())
+  username     String            @unique(map: "username") @db.VarChar(100)
+  password     String            @db.VarChar(255)
+  email        String            @unique(map: "email") @db.VarChar(100)
+  fullname     String?           @db.VarChar(255)
+  role         String?           @default("user") @db.VarChar(50)
+  created_at   DateTime          @default(now()) @db.Timestamp(0)
+  is_banned    Boolean?          @default(false)
+  avatar_url   String?           @db.VarChar(255)
+  bio          String?           @db.Text
 
-  comments     comments[]
-  favorites    favorites[]
-  ratings      ratings[]
-  recipes      recipes[]
-  recipe_views recipe_views[]
-  user_tag_votes user_tag_votes[]
+  otps                user_otps[]
+  comments            comments[]
+  favorites           favorites[]
+  ratings             ratings[]
+  recipes             recipes[]
+  recipe_views        recipe_views[]
+  user_tag_votes      user_tag_votes[]
   shopping_list_items shopping_list_items[]
 
   @@index([created_at], map: "users_created_at_idx")
+}
+
+//Bảng cho OTP của user
+model user_otps {
+  id         Int         @id @default(autoincrement())
+  user_id    Int
+  purpose    otp_purpose
+  code_hash  String      @db.VarChar(255)
+  attempts   Int         @default(0) @db.UnsignedTinyInt
+  expires_at DateTime
+  used_at    DateTime?
+  created_at DateTime    @default(now())
+
+  users users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, purpose, expires_at])
 }
 
 model shopping_list_items {
@@ -178,14 +198,15 @@ model shopping_list_items {
   recipe_id     Int
   ingredient_id Int
   is_checked    Boolean     @default(false)
+  servings      Int         @default(1)
   created_at    DateTime    @default(now()) @db.Timestamp(0)
-  updated_at    DateTime    @updatedAt @db.Timestamp(0)
-  users         users       @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  recipes       recipes     @relation(fields: [recipe_id], references: [id], onDelete: Cascade)
-  ingredients   ingredients @relation(fields: [ingredient_id], references: [id], onDelete: Cascade)
+  updated_at    DateTime    @default(now()) @updatedAt @db.Timestamp(0)
+  users         users       @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "shopping_list_items_user_fk")
+  recipes       recipes     @relation(fields: [recipe_id], references: [id], onDelete: Cascade, map: "shopping_list_items_recipe_fk")
+  ingredients   ingredients @relation(fields: [ingredient_id], references: [id], onDelete: Cascade, map: "shopping_list_items_ingredient_fk")
 
   @@unique([user_id, recipe_id, ingredient_id], map: "shopping_list_item_once")
-  @@index([user_id, recipe_id])
+  @@index([user_id, recipe_id], map: "shopping_list_items_user_recipe_idx")
 }
 
 model recipe_views {
@@ -201,8 +222,6 @@ model recipe_views {
   @@index([viewer_hash, recipe_id, viewed_at])
   @@index([user_id])
 }
-
-
 
 model recipe_media {
   id            Int                      @id @default(autoincrement())
@@ -227,11 +246,11 @@ model recipe_tags {
 }
 
 model tags {
-  id          Int           @id @default(autoincrement())
-  name        String        @unique(map: "name") @db.VarChar(50)
-  type        String?       @default("community") @db.VarChar(50)
-  created_at  DateTime?     @default(now()) @db.Timestamp(0)
-  recipe_tags recipe_tags[]
+  id             Int              @id @default(autoincrement())
+  name           String           @unique(map: "name") @db.VarChar(50)
+  type           String?          @default("community") @db.VarChar(50)
+  created_at     DateTime?        @default(now()) @db.Timestamp(0)
+  recipe_tags    recipe_tags[]
   user_tag_votes user_tag_votes[]
 }
 
@@ -246,9 +265,9 @@ model user_tag_votes {
   tag_id     Int
   created_at DateTime? @default(now()) @db.Timestamp(0)
 
-  users      users   @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  recipes    recipes @relation(fields: [recipe_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  tags       tags    @relation(fields: [tag_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users   users   @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  recipes recipes @relation(fields: [recipe_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tags    tags    @relation(fields: [tag_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@id([user_id, recipe_id, tag_id])
   @@index([recipe_id])
@@ -267,21 +286,21 @@ enum report_status {
 }
 
 model content_reports {
-  id           Int           @id @default(autoincrement())
-  reporter_id  Int?
-  target_type  report_target
-  target_id    Int
-  recipe_id    Int?
-  comment_id   Int?
-  reason       String        @db.VarChar(1000)
-  status       report_status @default(Pending)
-  created_at   DateTime      @default(now()) @db.DateTime(3)
-  resolved_at  DateTime?     @db.DateTime(3)
-  resolved_by  Int?
-  reporter     users?        @relation("reporter", fields: [reporter_id], references: [id], onDelete: SetNull)
-  resolver     users?        @relation("resolver", fields: [resolved_by], references: [id], onDelete: SetNull)
-  recipe       recipes?      @relation(fields: [recipe_id], references: [id], onDelete: SetNull)
-  comment      comments?     @relation(fields: [comment_id], references: [id], onDelete: SetNull)
+  id          Int           @id @default(autoincrement())
+  reporter_id Int?
+  target_type report_target
+  target_id   Int
+  recipe_id   Int?
+  comment_id  Int?
+  reason      String        @db.VarChar(1000)
+  status      report_status @default(Pending)
+  created_at  DateTime      @default(now()) @db.DateTime(3)
+  resolved_at DateTime?     @db.DateTime(3)
+  resolved_by Int?
+  reporter    users?        @relation("reporter", fields: [reporter_id], references: [id], onDelete: SetNull)
+  resolver    users?        @relation("resolver", fields: [resolved_by], references: [id], onDelete: SetNull)
+  recipe      recipes?      @relation(fields: [recipe_id], references: [id], onDelete: SetNull)
+  comment     comments?     @relation(fields: [comment_id], references: [id], onDelete: SetNull)
 
   @@unique([reporter_id, target_type, target_id], map: "report_once_per_member_target")
   @@index([status, created_at])

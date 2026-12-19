@@ -18,13 +18,18 @@
     "db:ratings-unique": "node scripts/migrate-ratings-unique.js",
     "postinstall": "prisma generate",
     "start": "node app.js",
-    "test:safe": "node --test tests/recipeValidation.test.js tests/rateLimit.test.js tests/recommenderFeedback.test.js tests/recommenderStrategy.test.js tests/recommenderLifecycle.test.js tests/adminInvariant.test.js tests/finalFixes.test.js tests/remainingWork.test.js tests/adminSorting.test.js tests/adminAvailability.test.js tests/adminLists.test.js tests/adminResponse.test.js",
+    "test:safe": "node --test tests/otpFlow.test.js tests/recipeValidation.test.js tests/rateLimit.test.js tests/recommenderFeedback.test.js tests/recommenderStrategy.test.js tests/recommenderLifecycle.test.js tests/adminInvariant.test.js tests/finalFixes.test.js tests/remainingWork.test.js tests/adminSorting.test.js tests/adminAvailability.test.js tests/adminLists.test.js tests/adminResponse.test.js",
     "test:database": "node --test --test-concurrency=1 tests/databaseConstraints.test.js tests/databaseFlows.test.js",
     "test:e2e": "node --test tests/browserDatabase.test.js",
     "test:admin": "node --test tests/adminModeration.database.test.js",
     "recommend:evaluate:offline": "node scripts/evaluate-recommender-offline.js",
     "recommend:evaluation:run": "node scripts/recommender-evaluation-job.js",
-    "recommend:evaluation:watch": "node scripts/recommender-evaluation-job.js --watch"
+    "recommend:evaluation:watch": "node scripts/recommender-evaluation-job.js --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format:check": "prettier --check \"controllers/**/*.js\" \"repositories/**/*.js\" \"tests/**/*.js\"",
+    "check": "npm run lint && npm run test:safe",
+    "test:coverage": "c8 node --test tests/otpFlow.test.js tests/recipeValidation.test.js tests/rateLimit.test.js tests/recommenderFeedback.test.js tests/recommenderStrategy.test.js tests/recommenderLifecycle.test.js tests/adminInvariant.test.js tests/finalFixes.test.js tests/remainingWork.test.js tests/adminSorting.test.js tests/adminAvailability.test.js tests/adminLists.test.js tests/adminResponse.test.js"
   },
   "repository": {
     "type": "git",
@@ -57,13 +62,18 @@
     }
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.0",
     "@prisma/client": "^5.22.0",
+    "c8": "^12.0.0",
     "concurrently": "^10.0.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "googleapis": "^189.0.0",
     "nodemon": "^3.1.14",
     "prettier": "^3.9.6",
-    "prisma": "^5.22.0"
+    "prisma": "^5.22.0",
+    "proxyquire": "^2.1.3"
   },
   "engines": {
     "node": ">=22.12.0"

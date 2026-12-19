@@ -1,8 +1,6 @@
 const prisma = require('../config/prisma');
 const { SAFE_USER_SELECT, PUBLIC_USER_SELECT } = require('../utils/userSelect');
 
-const User = {};
-
 async function getUserByUsername(username) {
   const user = await prisma.users.findUnique({ where: { username } });
   return user ? [user] : [];
@@ -96,18 +94,6 @@ async function updateUserProfile(id, fullname, email, avatar_url, bio) {
   });
 }
 
-async function updateOTP(email, otp) {
-  return await prisma.users.update({
-    where: { email },
-    data: { otp, OTPExpiredAt: otp ? new Date(Date.now() + 5 * 60 * 1000) : null },
-  });
-}
-
-async function getOTPbyEmail(email) {
-  const user = await prisma.users.findUnique({ where: { email } });
-  return user ? user.otp : null;
-}
-
 module.exports = {
   updateUserProfile,
   getUserByUsername,
@@ -118,8 +104,5 @@ module.exports = {
   updatePasswordByEmail,
   consumePasswordReset: (email, previous, password) => prisma.users.updateMany({ where: { email, password: previous }, data: { password } }),
   updateUserInfo,
-  updateOTP,
-  consumeOTP: (email, otp) => prisma.users.updateMany({ where: { email, otp, OTPExpiredAt: { gt: new Date() } }, data: { otp: null, OTPExpiredAt: null } }),
-  getOTPbyEmail,
   getRecipesByUser,
 };
